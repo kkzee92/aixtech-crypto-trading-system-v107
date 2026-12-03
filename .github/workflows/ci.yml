@@ -1,0 +1,23 @@
+name: CI
+
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.11'
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+    - name: Basic import check
+      run: |
+        PYTHONPATH=src python -c "from crypto_trading.strategies import get_strategy; print('Import OK')"
+    - name: Run demo
+      run: |
+        PYTHONPATH=src python -m crypto_trading demo
